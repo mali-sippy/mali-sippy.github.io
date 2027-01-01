@@ -3,7 +3,20 @@
 <title>ศึกยึดเขาพระสุเมรุ</title>
 <meta name="description" content="ศึกยึดเขาพระสุเมรุ (Capture Mount Meru), a small real-time strategy game for phone or computer. The player picks Team Naga or Team Garuda. The main mode is a three-battle war: both side temples, the mountain, then the enemy palace, growing stronger after each win. In the quick mode, holding the temple on Mount Meru fills a bar, and the first side to 60 points wins within three minutes. Tap a soldier or drag a box to pick a group, then tap where to send it. A longer mode destroys the other palace in about ten minutes. Full 3D cartoon look: solid golden-crested Nagas and winged Garudas, a golden temple on the mountain, jade water, red and gold forest. Similar to a simple base-battle or RTS game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Anuphan:wght@400;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#073b40">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mali-sippy.github.io/meru-game/">
+<meta property="og:title" content="ศึกยึดเขาพระสุเมรุ | แตะแล้วเล่นเลย"><meta property="og:description" content="คุณอยู่ทีมนาค หรือทีมครุฑ? เล่นฟรี ไม่ต้องโหลด Tap to play, free.">
+<meta property="og:image" content="https://mali-sippy.github.io/meru-game/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:Chonburi;font-weight:400;font-display:swap;src:url(fonts/chonburi-thai-400-normal.woff2) format('woff2');unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Chonburi;font-weight:400;font-display:swap;src:url(fonts/chonburi-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Anuphan;font-weight:400;font-display:swap;src:url(fonts/anuphan-thai-400-normal.woff2) format('woff2');unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Anuphan;font-weight:400;font-display:swap;src:url(fonts/anuphan-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Anuphan;font-weight:600;font-display:swap;src:url(fonts/anuphan-thai-600-normal.woff2) format('woff2');unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Anuphan;font-weight:600;font-display:swap;src:url(fonts/anuphan-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Anuphan;font-weight:700;font-display:swap;src:url(fonts/anuphan-thai-700-normal.woff2) format('woff2');unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Anuphan;font-weight:700;font-display:swap;src:url(fonts/anuphan-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+</style>
 <style>
 :root{color-scheme:dark;--jade:#0d5a58;--deep:#073b40;--gold:#f3c55b;--red:#b5301f;--cream:#fff3d6}
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +57,7 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 <button class="sq" id="snd" aria-label="Sound">เสียง</button><button class="sq" id="pau" aria-label="Pause">พัก</button></div>
 <div id="field"><canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" aria-label="สนามรบ"></canvas><div id="say" role="status"></div></div>
 <svg id="hand" viewBox="0 0 58 66" hidden aria-hidden="true"><circle cx="20" cy="8" r="7" fill="none" stroke="#fff3d6" stroke-width="3"/><path d="M15 12q0-6 5-6t5 6v18q3-4 7-2 4-3 8 0 9-1 9 8v10q0 16-15 16H27q-6 0-9-6L6 40q-3-6 2-7 3 0 7 5z" fill="#fff8e6" stroke="#4a1208" stroke-width="3" stroke-linejoin="round"/></svg>
-<div id="bar"><div id="info"><span>บุญ <strong id="merit">0</strong> <span id="inc"></span></span><button id="all" class="on">เลือกทั้งหมด</button></div><div id="cards"></div></div>
+<div id="bar"><div id="info"><span>บุญ <strong id="merit">0</strong> <span id="inc"></span></span><span class="acts"><button id="one">ทีละตัว</button><button id="all" class="on">เลือกทั้งหมด</button></span></div><div id="cards"></div></div>
 </main>
 
 <style>
@@ -54,23 +67,29 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 #pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #pick button{border:3px solid #f3c55b;border-radius:18px;padding:0 0 14px;overflow:hidden;background:#0a4a4a;box-shadow:0 5px 0 #042a2d;color:var(--cream)}
 #pick button+button{background:#8e2417;box-shadow:0 5px 0 #4e0f08}
-#pick canvas{display:block;width:100%;height:auto}#pick h2{font-size:25px;margin-top:6px}#pick span{display:block;font-size:15px;padding:0 8px}
+#pick canvas{display:block;width:100%;height:auto}#pick h2{font-size:clamp(17px,5vw,25px);white-space:nowrap;margin-top:6px}#pick span{display:block;font-size:15px;padding:0 8px}
 #mod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}#mod button{border-radius:14px;background:#4a1208;border:3px solid #4a1208;font-weight:700;padding:7px 4px;line-height:1.25}#mod [data-m=camp]{grid-column:1/-1;font-size:18px}#steps{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-weight:700;font-size:14px}#steps li{padding:6px 12px;border-radius:18px;background:#0009;color:var(--cream)}#steps .won{background:#1fae8c;color:#04211b}#steps .next{background:var(--gold);color:#3a1a05}#home{background:#0d4c50;color:var(--cream);margin-left:8px}#mod small{display:block;font-size:13px;font-weight:600}#mod .on{background:var(--gold);color:#3a1a05;border-color:var(--cream)}
-#show{margin:14px 0 0;width:100%;font-size:18px;background:var(--cream)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.row .big{flex:1 1 150px;min-height:52px;font-size:17px}.share{background:#1fae8c!important;color:#04211b!important}
+#opt{margin-top:12px;text-align:center}#opt summary{min-height:44px;display:grid;place-items:center;list-style:none;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px}#opt summary::-webkit-details-marker{display:none}#opt[open] summary{margin-bottom:8px}
+#end .share{display:block;margin:12px auto 0;min-height:50px}
+.acts{display:flex;gap:6px;flex:none}#one{background:#0d4c50;border-radius:22px;padding:0 14px}#one.on{background:var(--gold);color:#3a1a05}
+#show{margin:10px 0 0;width:100%;font-size:18px;background:var(--cream)}
 #lev{display:flex;justify-content:center;gap:8px;margin:16px 0 10px}#lev button,.big{border-radius:22px;padding:0 20px;background:#0009;font-weight:700}#lev .on,.big{background:var(--gold);color:#3a1a05}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;font-size:15px}.how b{display:block;color:var(--gold)}
 #end,#rest{background:#062f34ee}#end h1,#rest h1{color:var(--gold)}#end>div>p,#rest>div>p{color:var(--cream)}#pE{width:min(420px,92%);height:auto;border-radius:22px;border:4px solid var(--gold);margin-bottom:14px}#rest .big{width:min(300px,100%);min-height:56px;font-size:18px}
 @media(max-width:480px){.how{grid-template-columns:1fr;gap:4px}}
 </style>
-<section class="sheet" id="start"><div class="in"><h1>ศึกยึดเขาพระสุเมรุ</h1><p>คุณอยู่ทีมไหน? Pick your side</p>
-<div id="mod" role="group" aria-label="แบบการเล่น"><button data-m="camp" class="on">ทำศึกทั้งสงคราม<small>3 battles: temples, mountain, palace</small></button><button data-m="cap">ยึดเขา 3 นาที<small>Capture the temple</small></button><button data-m="war">ศึกใหญ่ 10 นาที<small>Destroy the palace</small></button></div>
+<section class="sheet" id="start"><div class="in"><h1>ศึกยึดเขาพระสุเมรุ</h1><p>แตะทีมของคุณ แล้วเล่นเลย<br><span lang="en">Tap your team to play</span></p>
 <div id="pick"><button id="goN"><canvas id="pN" width="520" height="400"></canvas><h2>ทีมพญานาค</h2><span>Team Naga<br>อึด ฟื้นตัวในน้ำ</span></button>
 <button id="goG"><canvas id="pG" width="520" height="400"></canvas><h2>ทีมพญาครุฑ</h2><span>Team Garuda<br>เร็ว พัดศัตรูกระเด็น</span></button></div>
+<div class="row"><button class="big" id="inst" hidden>ติดตั้งเกม (Install)</button><button class="big share">ส่งให้เพื่อน (Share)</button></div>
 <button class="big" id="show">ดูวิธีเล่น (Show me how)</button>
+<details id="opt"><summary>เลือกแบบเกมและความยาก (Options)</summary>
+<div id="mod" role="group" aria-label="แบบการเล่น"><button data-m="camp" class="on">ทำศึกทั้งสงคราม<small>3 battles: temples, mountain, palace</small></button><button data-m="cap">ยึดเขา 3 นาที<small>Capture the temple</small></button><button data-m="war">ศึกใหญ่ 10 นาที<small>Destroy the palace</small></button></div>
 <div id="lev" role="group" aria-label="ระดับ"><button data-l="0" class="on">ง่าย</button><button data-l="1">ปกติ</button><button data-l="2">ยาก</button></div>
-<ul class="how" id="how"></ul></div></section>
+<ul class="how" id="how"></ul></details></div></section>
 <section class="sheet" id="rest" hidden><div class="in"><h1>พักเกม</h1><p>Paused</p><button class="big" id="cont">เล่นต่อ (Continue)</button><br><br><button class="big" id="redo">เริ่มใหม่ (Start again)</button></div></section>
-<section class="sheet" id="end" hidden><div class="in"><canvas id="pE" width="520" height="400"></canvas><h1 id="eT"></h1><p id="eP"></p><ol id="steps" hidden></ol><button class="big" id="again">เล่นอีกครั้ง</button><button class="big" id="home" hidden>หน้าแรก</button></div></section>
+<section class="sheet" id="end" hidden><div class="in"><canvas id="pE" width="520" height="400"></canvas><h1 id="eT"></h1><p id="eP"></p><ol id="steps" hidden></ol><button class="big" id="again">เล่นอีกครั้ง</button><button class="big" id="home" hidden>หน้าแรก</button><button class="big share">ส่งให้เพื่อน (Share)</button></div></section>
 
 <script id="sim">
 /* ---- Rules. No drawing here. Naga palace is always at the bottom, Garuda at the top. ---- */
@@ -571,18 +590,18 @@ function portrait(el,s){bakeAll();const c=el.getContext('2d'),n=s=='n';c.setTran
  else{for(const [a,k] of[[40,2.3],[120,1.7],[405,1.8],[485,2.4]])put(c,trees.r[0],a,392-26*k,k);put(c,garudas[3][7],260,205,4.35)}
  if(n){for(const [y,q] of[[340,'#1b8d95'],[358,'#2db3ab'],[378,'#12707f']]){c.fillStyle=q;c.beginPath();c.moveTo(0,400);for(let i=0;i<=520;i+=8)c.lineTo(i,y+8*Math.sin(i/26+y));c.lineTo(520,400);c.fill();c.strokeStyle='#e9fff488';c.lineWidth=2.4;c.beginPath();for(let i=0;i<=520;i+=8)c.lineTo(i,y+8*Math.sin(i/26+y));c.stroke()}put(c,lotus,70,366,2);put(c,lotus,462,376,1.6)}}
 /* ---- panel ---- */
-function hud(){const o=S.side[S.player],e=S.side[foeOf(S.player)];$('merit').textContent=Math.floor(o.merit);$('inc').textContent='+'+Math.round(income(S,S.player))+' ต่อวินาที';const cap=S.mode=='cap',p=S.player,f=foeOf(p),q=cap?scoring(S):null;$('hpA').style.width=(cap?S.pts[p]/need(S):Math.max(0,o.hp/BHP))*100+'%';$('hpB').style.width=(cap?S.pts[f]/need(S):Math.max(0,e.hp/BHP))*100+'%';
+function hud(){const o=S.side[S.player],e=S.side[foeOf(S.player)];$('merit').textContent=Math.floor(o.merit);$('inc').textContent='+'+Math.round(income(S,S.player))+'/วิ';const cap=S.mode=='cap',p=S.player,f=foeOf(p),q=cap?scoring(S):null;$('hpA').style.width=(cap?S.pts[p]/need(S):Math.max(0,o.hp/BHP))*100+'%';$('hpB').style.width=(cap?S.pts[f]/need(S):Math.max(0,e.hp/BHP))*100+'%';
  const nm=k=>k=='n'?'นาค':'ครุฑ';if(cap){$('me').textContent=nm(p)+' (เรา) '+Math.floor(S.pts[p]);$('foe').textContent=Math.floor(S.pts[f])+' '+nm(f)}$('hpA').parentNode.parentNode.classList.toggle('up',q==p);$('hpB').parentNode.parentNode.classList.toggle('up',q==f);
  const l=Math.max(0,endOf(S)-S.t);$('clock').textContent=Math.floor(l/60)+':'+String(Math.floor(l%60)).padStart(2,'0');
  for(const b of document.querySelectorAll('.card[data-k]')){const k=b.dataset.k,n=o.q.filter(q=>q==k).length;b.classList.toggle('no',o.merit<U[k].cost);b.querySelector('em').hidden=!n;b.querySelector('em').textContent=n;b.querySelector('u').style.width=o.q[0]==k?o.prog*100+'%':0}
- document.querySelector('#pow s').style.transform='scaleY('+o.pow/35+')';$('pow').classList.toggle('ready',o.pow<=0);const ns=S.units.filter(u=>u.sel).length;$('all').classList.toggle('on',demo||!ns);if(!demo)$('all').textContent=ns?'เลือกอยู่ '+ns+' · เอาทุกตัว':'ทุกตัว'}
+ document.querySelector('#pow s').style.transform='scaleY('+o.pow/35+')';$('pow').classList.toggle('ready',o.pow<=0);const ns=S.units.filter(u=>u.sel).length;$('all').classList.toggle('on',demo||!ns);if(!demo)$('all').textContent=ns?'ยกเลิก '+ns+' ตัว':'ทุกตัว';$('one').classList.toggle('on',ns==1)}
 function cards(){const s=S.player;$('cards').innerHTML=[1,2,3].map(n=>`<button class="card" data-k="${s+n}"><canvas width="116" height="100"></canvas>${U[s+n].th}<small>${U[s+n].cost} บุญ</small><em hidden></em><u></u></button>`).join('')+`<button class="card" id="pow"><canvas width="116" height="100"></canvas>${s=='n'?'กลืนหิน':'พายุปีก'}<small>พลังพิเศษ</small><s></s></button>`;
  document.querySelectorAll('.card').forEach((b,i)=>{const c=b.querySelector('canvas').getContext('2d');bakeAll();if(i<3){if(G3){const [o,y,d,a,h]=G3.model(b.dataset.k);G3.shoot(b.querySelector('canvas'),o,y,d,a,h)}else if(s=='n'){body(c,[[56,56],[46,66],[42,78],[54,87],[70,86],[82,90],[96,87],[104,80]],[15,16,21][i],i+1);put(c,nagaHeads[i+1],60,42,[1.12,1.18,1.38][i])}else put(c,garudas[i+1][7],58,54,[.86,.94,1.06][i])}
   else if(s=='n'){for(const [a,y,r] of[[42,62,24],[74,66,20],[60,40,17]]){c.fillStyle='#8d8272';c.beginPath();c.ellipse(a,y,r,r*.8,0,0,7);c.fill();c.fillStyle='#d8cdb8';c.beginPath();c.ellipse(a-4,y-5,r*.65,r*.45,0,0,7);c.fill()}}
   else{c.strokeStyle='#fff3d6';c.lineWidth=7;c.lineCap='round';for(const [r,a] of[[36,0],[24,2],[12,4]]){c.beginPath();c.arc(58,52,r,a,a+4.3);c.stroke()}}
   b.onclick=()=>{if(paused||demo)return;if(i<3){if(train(S,s,b.dataset.k))beep(520);else{say(S.side[s].merit<U[b.dataset.k].cost?'บุญยังไม่พอ':'ทัพเต็มแล้ว');beep(160,.12)}}else if(power(S,s)){say(s=='n'?'กลืนหิน! นาคทุกตัวแข็งแกร่ง':'พายุปีกครุฑ!');beep(240,.5,'sawtooth',.05)}else beep(160,.12);hud()}})}
 /* ---- play ---- */
-function mode(d){demo=d;$('hand').toggleAttribute('hidden',true);$('say').classList.toggle('big2',d);$('all').textContent=d?'ขอเล่นเอง':'เลือกทั้งหมด'}
+function mode(d){demo=d;$('one').hidden=d;$('hand').toggleAttribute('hidden',true);$('say').classList.toggle('big2',d);$('all').textContent=d?'ขอเล่นเอง':'เลือกทั้งหมด'}
 function point(a){const h=$('hand'),g=$('game').getBoundingClientRect();let X,Y;if(a.tap){const f=cv.getBoundingClientRect();X=f.left+ox+a.tap[0]*scale;Y=f.top+oy+vy(a.tap[1])*scale;if(G3){const q=G3.proj(a.tap[0]-CX,a.tap[0]==CX&&a.tap[1]==CY?60:4,vy(a.tap[1])-H/2);X=f.left+q[0];Y=f.top+q[1]}mark=[a.tap[0],a.tap[1],-.4]}else{const f=document.querySelectorAll('.card')[a.btn].getBoundingClientRect();X=f.left+f.width/2;Y=f.top+f.height*.35}
  h.toggleAttribute('hidden',false);h.style.transform=`translate(${X-g.left}px,${Y-g.top}px)`;h.classList.remove('tap');setTimeout(()=>h.classList.add('tap'),420);beep(420,.06)}
 function teach(dt){capT-=dt;actT-=dt;if(actT>0)return;const a=coach(S);actT=.7;if(!a)return;point(a);actT=1.3;if(a.k[0]!='b'||!S['said'+a.k]&&capT<=0){S['said'+a.k]=1;say(a.t);sayT=5;capT=3.4;if(S.t<60)actT=3.2}}
@@ -602,7 +621,7 @@ const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.client
 /* Tap one of ours = pick it, tap it twice = pick every one of that kind, drag = pick a group, tap anywhere else = send. The picked group stays picked. */
 let lastPick=[0,0],picked=false;
 const mineNow=()=>S.units.filter(u=>u.s==S.player),scr=u=>G3?G3.proj(u.x-CX,u.k[1]=='3'?26:15,vy(u.y)-H/2):[ox+u.x*scale,oy+(vy(u.y)-8)*scale];
-const near=(X,Y)=>{let b=null,m=26;for(const u of mineNow()){const [a,c]=scr(u),d=hyp(a-X,c-Y)-(u.k[1]=='3'?8:0);if(d<m){m=d;b=u}}return b};
+const near=(X,Y)=>{let b=null,m=30;for(const u of mineNow()){const [a,c]=scr(u),d=hyp(a-X,c-Y)-(u.k[1]=='3'?8:0);if(d<m){m=d;b=u}}return b};
 const goal=p=>[...CAPS,...Object.values(BASE)].some(q=>hyp(p[0]-q[0],p[1]-q[1])<(G3?1:26));
 function send(p){const mine=mineNow(),sel=mine.filter(u=>u.sel),go=sel.length?sel:mine,who=sel.length?sel.length+' ตัว ':'ทุกตัว ';let t='ไปตรงนั้น';for(const q of CAPS)if(hyp(p[0]-q[0],p[1]-q[1])<62){p=[q[0],q[1]];t=q[0]==CX?'ไปยึดเขา!':q[0]<CX?'ไปยึดวัดซ้าย!':'ไปยึดวัดขวา!'}
  say(who+t);order(S,go,p);for(const u of go)u.march=S.t+12;if(!sel.length)S.side[S.player].rally=p;mark=[p[0],p[1],0];beep(420,.06)}
@@ -614,18 +633,24 @@ cv.onpointercancel=e=>{if(drag&&e.pointerId==drag.id)drag=null};
 cv.onpointerup=e=>{if(!drag||e.pointerId!=drag.id)return;const d=drag;drag=null;if(!S||paused||demo||S.over)return;const mine=mineNow();
  if(d.box){const x0=Math.min(d.x,d.X)-6,x1=Math.max(d.x,d.X)+6,y0=Math.min(d.y,d.Y)-6,y1=Math.max(d.y,d.Y)+6;for(const u of mine){const [a,b]=scr(u);u.sel=a>x0&&a<x1&&b>y0&&b<y1||d.add&&u.sel}return tell()}
  const p=toW(d.x,d.y),u=goal(p)?null:near(d.x,d.y);if(!u)return send(p);
- const now=performance.now(),twice=lastPick[0]==u.k&&now-lastPick[1]<450;lastPick=[u.k,now];for(const m of mine)m.sel=twice?m.k==u.k:m==u||d.add&&m.sel;tell()};
+ const now=performance.now(),twice=lastPick[0]==u.k&&now-lastPick[1]<450;if(!twice&&!d.add&&u.sel&&mine.filter(m=>m.sel).length==1){u.sel=false;lastPick=[0,0];say('ยกเลิกแล้ว');beep(300,.05);return hud()}lastPick=[u.k,now];for(const m of mine)m.sel=twice?m.k==u.k:m==u||d.add&&m.sel;tell()};
+$('one').onclick=()=>{if(!S||paused||demo||S.over)return;const m=mineNow();if(!m.length)return;const s=m.filter(u=>u.sel),n=s.length==1?m[(m.indexOf(s[0])+1)%m.length]:s[0]||m[0];m.forEach(u=>u.sel=u==n);tell()};
 const all=()=>{S.units.forEach(u=>u.sel=false);say('ทุกตัว แตะที่ที่จะส่งไป');hud()};$('all').onclick=()=>{if(demo){mode(false);say('ตาคุณแล้ว! แตะแผนที่เพื่อส่งทัพ')}else all()};$('show').onclick=()=>{level=0;document.querySelector('#lev [data-l="0"]').click();{const m=mode0;mode0='cap';begin('n',0);mode0=m}mode(true);capT=0;actT=1.2;$('say').style.opacity=0};
 const pause=()=>{paused=!paused;$('pau').textContent=paused?'เล่น':'พัก';$('rest').hidden=!paused};$('pau').onclick=pause;
 $('cont').onclick=pause;$('redo').onclick=()=>{cancelAnimationFrame(raf);mode(false);paused=false;S=null;$('rest').hidden=true;$('start').hidden=false};
 $('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'ปิด':'เสียง'};
-const how=()=>$('how').innerHTML=(mode0=='camp'?[['ลากกรอบเลือกทหาร','แล้วแตะที่ที่จะส่งไป (Drag a box, then tap)'],['ชนะทีละศึก','วัดซ้ายขวา เขา แล้ววังศัตรู'],['ถือวัดข้าง ได้บุญเพิ่ม','ชนะแล้วได้บุญ ทหาร และตีแรงขึ้น']]:mode0=='cap'?[['แตะเขาตรงกลาง','ทุกตัวไปยึด (Tap to send all)'],['ลากกรอบเลือกทหาร','แล้วแตะที่ที่จะส่งไป (Drag a box, then tap)'],['ยึดเขาครบ 60 แต้ม ชนะ','วัดซ้ายขวาช่วยให้แต้มเร็วขึ้น']]:[['ลากกรอบเลือกทหาร','แล้วแตะที่ที่จะส่งไป (Drag a box, then tap)'],['ยึดวัด 3 แห่ง','ได้บุญเพิ่ม ไว้เรียกทหาร'],['ทำลายวังศัตรู','ชนะทันที']]).map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');how();
+const how=()=>$('how').innerHTML=(mode0=='camp'?[['แตะ = 1 ตัว  ลากกรอบ = หลายตัว','แล้วแตะที่ที่จะส่งไป (Tap one or drag a box, then tap where to go)'],['ชนะทีละศึก','วัดซ้ายขวา เขา แล้ววังศัตรู'],['ถือวัดข้าง ได้บุญเพิ่ม','ชนะแล้วได้บุญ ทหาร และตีแรงขึ้น']]:mode0=='cap'?[['แตะเขาตรงกลาง','ทุกตัวไปยึด (Tap to send all)'],['แตะ = 1 ตัว  ลากกรอบ = หลายตัว','แล้วแตะที่ที่จะส่งไป (Tap one or drag a box, then tap where to go)'],['ยึดเขาครบ 60 แต้ม ชนะ','วัดซ้ายขวาช่วยให้แต้มเร็วขึ้น']]:[['แตะ = 1 ตัว  ลากกรอบ = หลายตัว','แล้วแตะที่ที่จะส่งไป (Tap one or drag a box, then tap where to go)'],['ยึดวัด 3 แห่ง','ได้บุญเพิ่ม ไว้เรียกทหาร'],['ทำลายวังศัตรู','ชนะทันที']]).map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');how();
 document.querySelectorAll('#mod button').forEach(b=>b.onclick=()=>{mode0=b.dataset.m;document.querySelectorAll('#mod button').forEach(q=>q.classList.toggle('on',q==b));how()});
 document.querySelectorAll('#lev button').forEach(b=>b.onclick=()=>{level=+b.dataset.l;document.querySelectorAll('#lev button').forEach(q=>q.classList.toggle('on',q==b))});
 $('goN').onclick=()=>begin('n');$('goG').onclick=()=>begin('g');const menu=()=>{$('end').hidden=true;$('start').hidden=false;S=null};$('home').onclick=menu;$('again').onclick=()=>{const g=$('steps').hidden?0:S.stage,w=S.over==S.player;if(!g||w&&g==3)return menu();begin(S.player,w?g+1:g)};
 addEventListener('keydown',e=>{if(!S||!$('end').hidden)return;const i='123q'.indexOf(e.key.toLowerCase());if(i>=0)document.querySelectorAll('.card')[i].click();else if(e.key=='a'||e.key=='Escape')all();else if(e.key=='p')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.over&&!paused)pause()});
 new ResizeObserver(()=>{if(S)paint()}).observe($('field'));
+/* ---- install and share ---- */
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{ask=null;$('inst').hidden=true});
+$('inst').onclick=async()=>{if(!ask)return;const q=ask;ask=null;$('inst').hidden=true;q.prompt()};
+document.querySelectorAll('.share').forEach(b=>b.onclick=async()=>{const url='https://mali-sippy.github.io/meru-game/',t=b.textContent;try{if(navigator.share)return await navigator.share({title:'ศึกยึดเขาพระสุเมรุ',text:'ทีมนาค หรือทีมครุฑ? มาเล่นกัน',url});await navigator.clipboard.writeText(url);b.textContent='คัดลอกลิงก์แล้ว (Link copied)';setTimeout(()=>b.textContent=t,2200)}catch(e){if(e.name!='AbortError')prompt('Copy this link',url)}});
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---- portraits ---- */
 portrait($('pN'),'n');portrait($('pG'),'g');
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,level,clock}));const boot=d=>{if(d?.S&&!d.S.over&&d.S.t<END&&d.S.pts){S=d.S;level=d.level;clock=d.clock||0;open();pause()}};hot?.ready?hot.ready(boot):boot(hot?.data);
